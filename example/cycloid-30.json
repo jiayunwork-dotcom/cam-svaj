@@ -1,0 +1,11 @@
+{
+  "label": "cycloid lift, 30 degree rise",
+  "profile": "cycloid",
+  "lift": 10.0,
+  "beta_deg": 30.0,
+  "omega": 6.283185307179586,
+  "theta_deg": [
+    0, 5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360
+  ],
+  "note": "cycloid rise over beta=30 deg with h=10 mm, omega=2*pi rad/s (60 rpm); theta=0 and theta=beta both have a=0 for the cycloid profile"
+}
