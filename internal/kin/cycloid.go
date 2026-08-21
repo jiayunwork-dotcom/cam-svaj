@@ -19,7 +19,8 @@ package kin
 // CycloidS 返回无因次位移 S(T)。
 func CycloidS(t float64) float64 {
 	t = clampT(t)
-	return t - sin(2*pi*t)/(2*pi)
+	raw := t - sin(2*pi*t)/(2*pi)
+	return applyCS(raw)
 }
 
 // CycloidV 返回无因次速度 S′(T)。
