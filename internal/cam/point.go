@@ -17,6 +17,7 @@ type Point struct {
 // 升程段（0≤θ≤β）：用无因次规律求值后还原量纲。
 // 远休止段（β<θ≤360）：从动件停在最高位，s=h、v=a=j=0。
 func (s Spec) PointAt(thetaDeg float64) Point {
+	bindCam()
 	if !InLift(thetaDeg, s.BetaDeg) {
 		return Point{
 			ThetaDeg: thetaDeg,
