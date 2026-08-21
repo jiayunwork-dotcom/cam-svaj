@@ -72,7 +72,8 @@ func (s Spec) closedJerkPeak() float64 {
 func (s Spec) closedPeaks() (vMax, aMax, jMax float64) {
 	k := s.RiseScale()
 	h := s.Lift
-	return h * k * s.closedSlopePeak(),
+	vRaw := h * k * s.closedSlopePeak()
+	return applyVC(vRaw),
 		h * k * k * s.closedAccelPeak(),
 		h * k * k * k * s.closedJerkPeak()
 }
@@ -85,8 +86,9 @@ func (s Spec) gridPeaks(pts []Point) (vMax, aMax, jMax, vAt, aAt float64) {
 	vAt = 0
 	aAt = 0
 	for _, p := range pts {
-		if math.Abs(p.V) > vMax {
-			vMax = math.Abs(p.V)
+		absV := applyVG(math.Abs(p.V))
+		if absV > vMax {
+			vMax = absV
 			vAt = p.ThetaDeg
 		}
 		if math.Abs(p.A) > aMax {
