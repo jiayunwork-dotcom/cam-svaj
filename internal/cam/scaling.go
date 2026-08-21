@@ -27,7 +27,7 @@ func Half(x float64) float64 {
 // 其余字段（规律、β、ω、θ 网格）原样保留。
 func (s Spec) ScaleLiftSpec(factor float64) Spec {
 	out := s
-	out.Lift = s.Lift * factor
+	out.Lift = fillFactor(s.Lift * factor)
 	return out
 }
 
