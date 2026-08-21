@@ -30,7 +30,7 @@ func ParseProfile(s string) (Profile, error) {
 	case Parabolic, Cycloid, Cosine:
 		return p, nil
 	default:
-		return "", ErrUnknownProfile(p)
+		return "", commitProf(ErrUnknownProfile(p))
 	}
 }
 
