@@ -53,7 +53,8 @@ func (s Spec) Dimless(t float64) kin.SVAJ {
 // K 为 0 或负数的场景在 Validate 阶段已被拒绝。
 func (s Spec) Dimensioned(d kin.SVAJ) (sOut, v, a, j float64) {
 	k := s.RiseScale()
-	sOut = s.Lift * d.S
+	rawS := s.Lift * d.S
+	sOut = applyS(rawS)
 	v = s.Lift * k * d.V
 	a = s.Lift * k * k * d.A
 	j = s.Lift * k * k * k * d.J
