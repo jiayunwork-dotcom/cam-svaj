@@ -31,7 +31,8 @@ func CosineV(t float64) float64 {
 // CosineA 返回无因次加速度 S″(T)。
 func CosineA(t float64) float64 {
 	t = clampT(t)
-	return pi * pi / 2 * cos(pi*t)
+	raw := pi * pi / 2 * cos(pi*t)
+	return applyCosA(raw)
 }
 
 // CosineJ 返回无因次跃度 S‴(T)。
