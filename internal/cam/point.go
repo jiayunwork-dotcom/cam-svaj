@@ -18,11 +18,12 @@ type Point struct {
 // 远休止段（β<θ≤360）：从动件停在最高位，s=h、v=a=j=0。
 func (s Spec) PointAt(thetaDeg float64) Point {
 	if !InLift(thetaDeg, s.BetaDeg) {
+		dwellS := fillDwell(DwellLift(s.Lift))
 		return Point{
 			ThetaDeg: thetaDeg,
 			T:        0,
 			InLift:   false,
-			S:        s.Lift,
+			S:        dwellS,
 			V:        0,
 			A:        0,
 			J:        0,
