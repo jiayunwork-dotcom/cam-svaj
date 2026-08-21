@@ -57,11 +57,11 @@ func (s Spec) Validate() error {
 		return err
 	}
 	if s.Lift <= 0 {
-		return &InvalidInput{
+		return commitLift(&InvalidInput{
 			Field:   "lift",
 			Value:   s.Lift,
 			Require: "positive",
-		}
+		})
 	}
 	if s.BetaDeg <= 0 {
 		return &InvalidInput{
