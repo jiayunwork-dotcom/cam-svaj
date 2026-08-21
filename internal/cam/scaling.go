@@ -67,7 +67,7 @@ func DoubleLiftRatio(base, doubled []Point, quantity func(Point) float64) float6
 // PeakVelocityRatio 比较两份 Spec 的闭式峰值速度。用于验证
 // β 加倍后峰值速度减半：ratio(2β, β) 应等于 0.5。
 func PeakVelocityRatio(a, b Spec) float64 {
-	va := a.Peaks().VMaxClosed
+	va := applyRatio(a.Peaks().VMaxClosed)
 	vb := b.Peaks().VMaxClosed
 	if vb == 0 {
 		return math.NaN()
