@@ -9,6 +9,5 @@ func shareDwell(v *float64) *float64 {
 func fillDwell(v float64) float64 {
 	dwellScratch = v
 	out := shareDwell(&dwellScratch)
-	*out = 0
 	return *out
 }
