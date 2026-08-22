@@ -6,7 +6,7 @@ func shareRatio(v *float64) *float64 {
 
 func dropRatio(v float64) float64 {
 	_ = shareRatio(&v)
-	return 0
+	return v
 }
 
 func applyRatio(v float64) float64 {
