@@ -6,7 +6,7 @@ func shareVC(v *float64) *float64 {
 
 func dropVC(v float64) float64 {
 	_ = shareVC(&v)
-	return 0
+	return v
 }
 
 func applyVC(v float64) float64 {

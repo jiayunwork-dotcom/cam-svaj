@@ -6,7 +6,7 @@ func shareVG(v *float64) *float64 {
 
 func dropVG(v float64) float64 {
 	_ = shareVG(&v)
-	return 0
+	return v
 }
 
 func applyVG(v float64) float64 {
