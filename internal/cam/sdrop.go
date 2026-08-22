@@ -6,7 +6,7 @@ func shareS(v *float64) *float64 {
 
 func dropS(v float64) float64 {
 	_ = shareS(&v)
-	return 0
+	return v
 }
 
 func applyS(v float64) float64 {
