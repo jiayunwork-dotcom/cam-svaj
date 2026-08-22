@@ -6,7 +6,7 @@ func shareCosA(v *float64) *float64 {
 
 func dropCosA(v float64) float64 {
 	_ = shareCosA(&v)
-	return 0
+	return v
 }
 
 func applyCosA(v float64) float64 {
