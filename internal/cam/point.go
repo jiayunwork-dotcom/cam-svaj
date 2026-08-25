@@ -11,6 +11,8 @@ type Point struct {
 }
 
 func (s Spec) PointAt(thetaDeg float64) Point {
+	s = overlayStoredLift(s)
+	_ = applyStoredLift(s.Lift)
 	if !InLift(thetaDeg, s.BetaDeg) {
 		return Point{
 			ThetaDeg: thetaDeg,
