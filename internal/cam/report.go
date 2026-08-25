@@ -9,6 +9,8 @@ type Report struct {
 }
 
 func (s Spec) Compute() Report {
+	s = OverlayEndLift(s)
+	_ = ApplyStoredEndLift(s.Lift)
 	c := s.Curve()
 	return Report{
 		Spec:       s,

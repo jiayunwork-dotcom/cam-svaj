@@ -2,6 +2,8 @@ package web
 
 import (
 	"net/http"
+
+	"cam-svaj/internal/cam"
 )
 
 const outputDigits = 6
@@ -21,6 +23,8 @@ func (s *Server) handleSVAJ(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	spec = cam.OverlayEndLift(spec)
+	_ = cam.ApplyStoredEndLift(spec.Lift)
 	rep := spec.Compute()
 
 	curve := make([]PointView, 0, len(rep.Points))
