@@ -18,7 +18,7 @@ func (s *Server) handleSVAJ(w http.ResponseWriter, r *http.Request) {
 	}
 	spec, err := buildSpec(req)
 	if err != nil {
-		writeError(w, http.StatusBadRequest, err.Error())
+		writeError(w, statusForSpec(err), err.Error())
 		return
 	}
 	rep := spec.Compute()
