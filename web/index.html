@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam-svaj · 凸轮从动件 SVAJ 运动规律核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>cam-svaj</h1>
+  <p>盘形凸轮从动件位移 s / 速度 v / 加速度 a / 跃度 j 核算，升程段 + 远休止段。</p>
+</header>
+
+<section class="panel">
+  <h2>算例</h2>
+  <select id="exampleSelect">
+    <option value="cycloid-30">cycloid-30 · 摆线升程 30°（h=10 mm，60 rpm）</option>
+  </select>
+  <button id="loadExample">加载算例</button>
+</section>
+
+<section class="panel">
+  <h2>核算参数（POST /api/svaj）</h2>
+  <div class="row">
+    <label>规律
+      <select id="profile">
+        <option value="cycloid">摆线 cycloid</option>
+        <option value="cosine">余弦 cosine</option>
+        <option value="parabolic">等加速等减速 parabolic</option>
+      </select>
+    </label>
+    <label>升程 h (mm) <input id="lift" type="number" step="any" value="10"></label>
+    <label>升程角 β (°) <input id="betaDeg" type="number" step="any" value="30"></label>
+    <label>角速度 ω (rad/s) <input id="omega" type="number" step="any" value="6.283185307179586"></label>
+    <label>网格点数 <input id="points" type="number" step="1" value="73"></label>
+  </div>
+  <button id="computeBtn">计算 SVAJ</button>
+  <div class="results" id="resultBox"></div>
+  <div id="errorBox" class="error" hidden></div>
+</section>
+
+<section class="panel">
+  <h2>位移 s(θ)</h2>
+  <svg id="sSvg" viewBox="0 0 680 260" width="680" height="260"></svg>
+</section>
+
+<section class="panel">
+  <h2>加速度 a(θ)</h2>
+  <svg id="aSvg" viewBox="0 0 680 260" width="680" height="260"></svg>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
