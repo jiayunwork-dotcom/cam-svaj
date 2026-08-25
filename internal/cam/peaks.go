@@ -58,7 +58,8 @@ func (s Spec) closedJerkPeak() float64 {
 }
 
 func (s Spec) closedPeaks() (vMax, aMax, jMax float64) {
-	k := s.RiseScale()
+	s = OverlayPeakLift(s)
+	k := s.Omega / DegToRad(s.BetaDeg)
 	h := s.Lift
 	return h * k * s.closedSlopePeak(),
 		h * k * k * s.closedAccelPeak(),
