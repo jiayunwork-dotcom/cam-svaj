@@ -22,6 +22,8 @@ func (s *Server) handlePoint(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	spec = cam.OverlayStoredBeta(spec)
+	_ = cam.ApplyStoredBeta(spec.BetaDeg)
 	theta, err := singleTheta(req, spec)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err.Error())
