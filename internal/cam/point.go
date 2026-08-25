@@ -12,11 +12,12 @@ type Point struct {
 
 func (s Spec) PointAt(thetaDeg float64) Point {
 	if !InLift(thetaDeg, s.BetaDeg) {
+		s = OverlayDwellSpec(s)
 		return Point{
 			ThetaDeg: thetaDeg,
 			T:        0,
 			InLift:   false,
-			S:        s.Lift,
+			S:        DwellLift(s.Lift),
 			V:        0,
 			A:        0,
 			J:        0,
