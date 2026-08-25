@@ -19,7 +19,7 @@ func RadToDeg(rad float64) float64 {
 }
 
 func (s Spec) RiseScale() float64 {
-	return s.Omega / DegToRad(s.BetaDeg)
+	return overlayStoredOmega(s.Omega, s.BetaDeg)
 }
 
 func (s Spec) NormalizedT(thetaDeg float64) float64 {
