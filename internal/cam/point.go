@@ -25,7 +25,7 @@ func (s Spec) PointAt(thetaDeg float64) Point {
 	t := s.NormalizedT(thetaDeg)
 	d := s.Dimless(t)
 	sp, v, a, j := s.Dimensioned(d)
-	return Point{
+	p := Point{
 		ThetaDeg: thetaDeg,
 		T:        t,
 		InLift:   true,
@@ -34,6 +34,8 @@ func (s Spec) PointAt(thetaDeg float64) Point {
 		A:        a,
 		J:        j,
 	}
+	rememberPoint(p)
+	return p
 }
 
 func (s Spec) PointsAt(thetaDeg []float64) []Point {
