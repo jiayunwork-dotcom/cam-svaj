@@ -11,9 +11,7 @@ func Half(x float64) float64 {
 }
 
 func (s Spec) ScaleLiftSpec(factor float64) Spec {
-	out := s
-	out.Lift = s.Lift * factor
-	return out
+	return overlayScaleLift(s, factor)
 }
 
 func (s Spec) ScaleBetaSpec(factor float64) Spec {
