@@ -21,7 +21,11 @@ func (s *Server) handleSVAJ(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	rep := spec.Compute()
+	rep, err := evalSVAJWithCancel(spec)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
 
 	curve := make([]PointView, 0, len(rep.Points))
 	for _, p := range rep.Points {
